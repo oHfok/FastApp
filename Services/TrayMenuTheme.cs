@@ -33,29 +33,29 @@ namespace FastApp.Services
         // --surface, the menu surface
         private static Color Surface => Light
             ? Color.FromArgb(0xFF, 0xFF, 0xFF)
-            : Color.FromArgb(0x2B, 0x2B, 0x2B);
-        // The window edge on dark, as device_battery's menu
+            : Color.FromArgb(0x23, 0x23, 0x23);
+        // The window edge on dark, a lit hairline over the Obsidian card
         private static Color Border => Light
             ? Color.FromArgb(0xE4, 0xE7, 0xEC)
             : Color.FromArgb(0x45, 0x45, 0x45);
         // A shade softer than --border, for the dividers
         private static Color Divider => Light
             ? Color.FromArgb(0xEE, 0xF0, 0xF3)
-            : Color.FromArgb(0x3D, 0x3D, 0x3D);
+            : Color.FromArgb(0x3B, 0x3B, 0x3B);
         // --text and --text-faint
         private static Color Text => Light
             ? Color.FromArgb(0x10, 0x18, 0x28)
-            : Color.FromArgb(0xFF, 0xFF, 0xFF);
+            : Color.FromArgb(0xF5, 0xF5, 0xF7);
         private static Color TextFaint => Light
             ? Color.FromArgb(0x66, 0x70, 0x85)
-            : Color.FromArgb(0xAB, 0xAB, 0xAB);
+            : Color.FromArgb(0xB6, 0xB6, 0xB7);
         // --accent, and --wash-accent over the surface: focus, and only focus
         private static Color Accent => Light
             ? Color.FromArgb(0x00, 0x78, 0xD4)
-            : Color.FromArgb(0x60, 0xCD, 0xFF);
+            : Color.FromArgb(0x0A, 0x84, 0xFF);
         private static Color AccentWash => Light
             ? Color.FromArgb(0xE5, 0xF1, 0xFB)
-            : Color.FromArgb(0x31, 0x3E, 0x44);
+            : Color.FromArgb(0x20, 0x31, 0x42);
 
         private const int DwmwaWindowCornerPreference = 33;
         private const int DwmwcpRound = 2;

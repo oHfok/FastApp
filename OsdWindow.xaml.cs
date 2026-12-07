@@ -31,9 +31,9 @@ namespace FastApp
         private static Brush Violet => Light ? LightViolet : DarkViolet;
         private static Brush Rose => Light ? LightRose : DarkRose;
 
-        private static readonly Brush DarkAccent = Frozen("#60CDFF");
-        private static readonly Brush DarkViolet = Frozen("#B4A0FF");
-        private static readonly Brush DarkRose = Frozen("#FF99A4");
+        private static readonly Brush DarkAccent = Frozen("#0A84FF");
+        private static readonly Brush DarkViolet = Frozen("#BF5AF2");
+        private static readonly Brush DarkRose = Frozen("#FF6482");
 
         private static readonly Brush LightAccent = Frozen("#0078D4");
         private static readonly Brush LightViolet = Frozen("#8B3FD9");

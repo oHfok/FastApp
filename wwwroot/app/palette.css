@@ -1,8 +1,8 @@
 /* ---------------------------------------------------------------------------
    The desktop palette. Built on the same tokens as the dashboard (tokens.css)
    -- this file only positions things; every colour, size and radius comes from
-   there, so the two surfaces share one look: Graphite (device_battery's
-   look): Windows 11 greys, hairline borders, rounded rectangles, blue as the accent, no glow.
+   there, so the two surfaces share one look: Obsidian, matching the
+   Lucent dock: matte near-black, cards a step lighter, iOS blue, no glow.
 
    The window is frameless; its rounded corners come from DWM on the WPF side
    rather than from this file, because the transparency WPF would need to round
@@ -76,7 +76,7 @@ body {
     height: 100%;
     background: var(--bg);
     border: 1px solid var(--border);
-    border-radius: var(--radius);
+    border-radius: 8px;   /* DWM's round corner; a larger radius would draw a curve inside the window's own */
     padding: 20px 22px 0 22px;
     display: flex;
     flex-direction: column;
@@ -100,8 +100,8 @@ body {
     to   { transform: none; }
 }
 @keyframes palette-ignite {
-    from { border-color: var(--select-ring); box-shadow: inset 0 0 36px rgba(96, 205, 255, 0.16); }
-    to   { border-color: var(--border); box-shadow: inset 0 0 0 rgba(96, 205, 255, 0); }
+    from { border-color: var(--select-ring); box-shadow: inset 0 0 36px rgba(10, 132, 255, 0.16); }
+    to   { border-color: var(--border); box-shadow: inset 0 0 0 rgba(10, 132, 255, 0); }
 }
 /* Rows are rebuilt by every render (hover, the focus reset, a state push), and
    a fresh row under .opening would start its entrance over. Each delay is
@@ -126,7 +126,7 @@ body {
     width: 22px;
     height: 22px;
     flex-shrink: 0;
-    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='3' y='3' width='94' height='94' rx='24' fill='%232B2B2B' stroke='%2360CDFF' stroke-width='5'/%3E%3Cpath d='M 30 20 L 74 20 L 74 32 L 42 32 L 42 44 L 62 44 L 62 56 L 42 56 L 42 74 L 34 82 L 30 82 Z' fill='%2360CDFF'/%3E%3C/svg%3E") center / contain no-repeat;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='3' y='3' width='94' height='94' rx='24' fill='%23232323' stroke='%230A84FF' stroke-width='5'/%3E%3Cpath d='M 30 20 L 74 20 L 74 32 L 42 32 L 42 44 L 62 44 L 62 56 L 42 56 L 42 74 L 34 82 L 30 82 Z' fill='%230A84FF'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 .chrome-name { font-size: var(--fs-strong); font-weight: 650; letter-spacing: -0.01em; }
 .chrome-spacer { flex-grow: 1; }
@@ -519,8 +519,8 @@ body {
     transition: background 0.15s;
 }
 .toggle > span { width: 16px; height: 16px; border-radius: 50%; background: #FFFFFF; display: block; box-shadow: 0 1px 2px rgba(16, 24, 40, 0.3); }
-.toggle[aria-checked="true"] { background: var(--accent-fill); box-shadow: var(--glow-accent); justify-content: flex-end; }
-.toggle[aria-checked="true"] > span { background: var(--ink-on-fill); }
+.toggle[aria-checked="true"] { background: var(--accent-fill); box-shadow: var(--glow-accent); }
+.toggle[aria-checked="true"] > span { background: var(--ink-on-fill); transform: translateX(16px); }
 .toggle:disabled { opacity: 0.5; cursor: default; }
 
 .btn {
@@ -989,3 +989,13 @@ select.field option { background: var(--surface-2); color: var(--text); }
     white-space: nowrap;
 }
 .out-link:hover { color: var(--accent); }
+
+/* Smooth, Lucent-style: every control eases its colour, border and shadow on
+   Lucent's spring-out curve instead of snapping, and buttons give a small press. */
+@media (prefers-reduced-motion: no-preference) {
+    .row, .row-run, .icon-btn, .run-btn, .field, .search, .toggle, .toggle > span, .btn, .pill, .s-nav-item, .m-row, .sc-row, .x-minute, .facet, .attention-action, .command-chip, .command-icon, .row-add, .out-link {
+        transition: background-color 0.2s var(--ease), border-color 0.2s var(--ease), color 0.2s var(--ease),
+                    box-shadow 0.2s var(--ease), opacity 0.2s var(--ease), transform 0.2s var(--ease);
+    }
+    .btn:active, .run-btn:active, .icon-btn:active, .command-chip:active, .command-icon:active, .row-add:active, .pill:active { transform: scale(0.97); transition-duration: 0.08s; }
+}

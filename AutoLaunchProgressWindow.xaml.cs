@@ -204,12 +204,12 @@ namespace FastApp
         private static Brush Teal => Light ? LightTeal : DarkTeal;
         private static Brush Rose => Light ? LightRose : DarkRose;
 
-        private static readonly Brush DarkText = Frozen("#FFFFFF");
-        private static readonly Brush DarkDim = Frozen("#ABABAB");
-        private static readonly Brush DarkFaint = Frozen("#9A9A9A");
-        private static readonly Brush DarkAccent = Frozen("#60CDFF");
-        private static readonly Brush DarkTeal = Frozen("#6CCB5F");
-        private static readonly Brush DarkRose = Frozen("#FF99A4");
+        private static readonly Brush DarkText = Frozen("#F5F5F7");
+        private static readonly Brush DarkDim = Frozen("#B6B6B7");
+        private static readonly Brush DarkFaint = Frozen("#929293");
+        private static readonly Brush DarkAccent = Frozen("#0A84FF");
+        private static readonly Brush DarkTeal = Frozen("#30D158");
+        private static readonly Brush DarkRose = Frozen("#FF6482");
 
         private static readonly Brush LightText = Frozen("#101828");
         private static readonly Brush LightDim = Frozen("#475467");

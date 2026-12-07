@@ -3,8 +3,8 @@
    The app shell and the shared primitives (buttons, fields, segmented
    controls, pills). Design tokens live in tokens.css.
 
-   Graphite, as in device_battery: flat #2B2B2B cards on a #202020
-   canvas, hairline borders, Segoe UI Variable, and Windows blue as the
+   Obsidian, as in the Lucent dock: flat #232323 cards on a #141414
+   canvas, hairline borders, Segoe UI Variable, and iOS blue as the
    one accent, no glow; a selected item gets a blue tint and outline.
    Tokens live in tokens.css.
 
@@ -380,7 +380,7 @@ h1, h2, h3 { font-weight: 600; letter-spacing: -0.015em; font-family: var(--font
 select.field {
     -webkit-appearance: none;
     appearance: none;
-    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239A9A9A' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23929293' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
     background-repeat: no-repeat;
     background-position: right 10px center;
     background-size: 14px;
@@ -579,3 +579,13 @@ select.field {
 .cat-link { cursor: pointer; transition: color 0.12s, filter 0.12s; }
 .cat-link:hover { color: var(--accent); }
 .cat-bar-seg.cat-link:hover { filter: brightness(1.1); }
+
+/* Smooth, Lucent-style: every control eases its colour, border and shadow on
+   Lucent's spring-out curve instead of snapping, and buttons give a small press. */
+@media (prefers-reduced-motion: no-preference) {
+    .rail-item, .tb-gear, .segmented button, .field, .btn, .btn-ghost, .date-stepper button, .app-link, .cat-link, .layout-edit-toggle, .an-ask-go {
+        transition: background-color 0.2s var(--ease), border-color 0.2s var(--ease), color 0.2s var(--ease),
+                    box-shadow 0.2s var(--ease), opacity 0.2s var(--ease), transform 0.2s var(--ease);
+    }
+    .btn:active, .tb-gear:active, .segmented button:active, .date-stepper button:active, .layout-edit-toggle:active, .an-ask-go:active { transform: scale(0.97); transition-duration: 0.08s; }
+}

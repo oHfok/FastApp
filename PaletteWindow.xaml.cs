@@ -360,7 +360,7 @@ namespace FastApp
         /// </summary>
         private void ApplyWindowTheme()
         {
-            var ground = System.Windows.Media.Color.FromRgb(0x20, 0x20, 0x20);  // --bg: Graphite canvas
+            var ground = System.Windows.Media.Color.FromRgb(0x14, 0x14, 0x14);  // --bg: Obsidian canvas
 
             Background = new System.Windows.Media.SolidColorBrush(ground);
 

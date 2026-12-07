@@ -6,11 +6,13 @@
    menu, the OSD, the progress window, the AFK bar) transcribe these values in
    C#; keep them in step.
 
-   One look everywhere, "Graphite", shared with device_battery: Windows 11's
-   dark greys with its blue, no glow. The canvas is #202020, cards are a flat
-   #2B2B2B with a hairline and a small shadow; colour carries meaning -- blue is
-   focus and selection, green is healthy, amber is a warning, pink is AFK or
-   critical, lavender is music and the second accent. There is no light theme.
+   One look everywhere, "Obsidian", matching the Lucent dock's obsidian theme:
+   a matte #141414 canvas, cards one oklch step lighter (8%, 14%, 20% toward
+   white), Apple-style ink and the iOS blue #0A84FF with white ink on it, big
+   concentric radii (22 outside, 16 on cards) and Lucent's spring-out easing.
+   Colour carries meaning -- blue is focus and selection, green is healthy,
+   amber is a warning, pink is AFK or critical, purple is music and the second
+   accent. There is no light theme.
 
    Anything that belongs to the design rather than to one surface goes in this
    file. Anything that styles a particular component does not.
@@ -20,49 +22,49 @@
     color-scheme: dark;
 
     /* --- Surfaces ---------------------------------------------------- */
-    --bg: #202020;              /* the canvas */
-    --surface: #2B2B2B;         /* cards, drawers, popovers */
-    --surface-end: #2B2B2B;     /* flat: the gradient's other end */
-    --surface-2: #333333;       /* raised: hovered rows, inputs, tracks */
-    --surface-3: #3D3D3D;       /* pressed, and empty bars and rings */
-    --border: rgba(255, 255, 255, 0.07);
-    --border-strong: rgba(255, 255, 255, 0.14);
+    --bg: #141414;              /* the canvas */
+    --surface: #232323;         /* cards, drawers, popovers */
+    --surface-end: #232323;     /* flat: the gradient's other end */
+    --surface-2: #2F2F2F;       /* raised: hovered rows, inputs, tracks */
+    --surface-3: #3B3B3B;       /* pressed, and empty bars and rings */
+    --border: rgba(255, 255, 255, 0.06);
+    --border-strong: rgba(255, 255, 255, 0.12);
     --card-gradient: linear-gradient(180deg, var(--surface) 0%, var(--surface-end) 100%);
 
     /* --- Text -------------------------------------------------------- */
-    --text: #FFFFFF;
-    --text-dim: #ABABAB;
-    --text-faint: #9A9A9A;
+    --text: #F5F5F7;
+    --text-dim: #B6B6B7;
+    --text-faint: #929293;
 
     /* --- Accent: blue --------------------------------------------------
        --accent is the one you READ (links, values, selection, focus);
        --accent-fill is the one you SIT ON (primary buttons), under the dark
-       ink in --ink-on-fill. --neon-2 is the second accent: lavender. */
-    --accent: #60CDFF;
-    --accent-fill: #60CDFF;
-    --accent-hover: #8AD8FF;
-    --ink-on-fill: #000000;
-    --neon-2: #B4A0FF;
-    --wash-accent: rgba(96, 205, 255, 0.12);
-    --wash-accent-strong: rgba(96, 205, 255, 0.16);
+       white ink in --ink-on-fill. --neon-2 is the second accent: purple. */
+    --accent: #0A84FF;
+    --accent-fill: #0A84FF;
+    --accent-hover: #409CFF;
+    --ink-on-fill: #FFFFFF;
+    --neon-2: #BF5AF2;
+    --wash-accent: rgba(10, 132, 255, 0.14);
+    --wash-accent-strong: rgba(10, 132, 255, 0.20);
 
     /* --- Data colours ------------------------------------------------- */
     --focus: var(--accent);
-    --afk: #FF99A4;
+    --afk: #FF6482;
     --bad: var(--afk);
-    --music: #B4A0FF;
+    --music: #BF5AF2;
     /* Music on the dial uses its own lavender, which stays clear of the blue
        focus arc and the pink AFK arc it is drawn over. */
     --music-arc: var(--music);
-    --good: #6CCB5F;
-    --warn: #F4C04F;
-    --wash-afk: rgba(255, 153, 164, 0.09);
-    --wash-music: rgba(180, 160, 255, 0.10);
-    --wash-good: rgba(108, 203, 95, 0.08);
-    --wash-warn: rgba(244, 192, 79, 0.09);
+    --good: #30D158;
+    --warn: #FFD60A;
+    --wash-afk: rgba(255, 100, 130, 0.10);
+    --wash-music: rgba(191, 90, 242, 0.12);
+    --wash-good: rgba(48, 209, 88, 0.09);
+    --wash-warn: rgba(255, 214, 10, 0.09);
 
     /* --- Glow ----------------------------------------------------------
-       Graphite has none. The names stay because components still list them;
+       Obsidian is matte: none. The names stay because components still list them;
        an invisible shadow is valid inside a shadow list, where `none` is not. */
     --glow-accent: 0 0 0 transparent;
     --glow-good: 0 0 0 transparent;
@@ -71,26 +73,26 @@
     --glow-warn: 0 0 0 transparent;
     --glow-text: 0 0 0 transparent;
     /* Selection: blue tint and blue outline. */
-    --select-bg: rgba(96, 205, 255, 0.12);
-    --select-ring: rgba(96, 205, 255, 0.40);
+    --select-bg: rgba(10, 132, 255, 0.16);
+    --select-ring: rgba(10, 132, 255, 0.55);
     --select-glow: 0 0 0 transparent;
     /* The hairline on the hero and top cards: the plain line colour. */
     --hairline-gradient: linear-gradient(var(--border), var(--border));
 
     /* --- Elevation ---------------------------------------------------- */
-    --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.25);
-    --shadow-md: 0 8px 24px -6px rgba(0, 0, 0, 0.8);
-    --shadow-lg: 0 28px 64px -12px rgba(0, 0, 0, 0.9);
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.28);
+    --shadow-md: 0 10px 36px rgba(0, 0, 0, 0.4);
+    --shadow-lg: 0 28px 64px -12px rgba(0, 0, 0, 0.75);
     --scrim: rgba(0, 0, 0, 0.72);
 
     /* --- Motion -------------------------------------------------------- */
-    --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+    --ease: cubic-bezier(0.16, 1, 0.3, 1);   /* Lucent's window/pop-in curve */
 
     /* --- Charts (read at render time by getChartTheme in utils.js) ---- */
-    --chart-grid: rgba(255, 255, 255, 0.07);
-    --chart-tooltip-bg: rgba(43, 43, 43, 0.97);
-    --chart-tooltip-title: #60CDFF;
-    --chart-tooltip-text: #FFFFFF;
+    --chart-grid: rgba(255, 255, 255, 0.06);
+    --chart-tooltip-bg: rgba(35, 35, 35, 0.97);
+    --chart-tooltip-title: #0A84FF;
+    --chart-tooltip-text: #F5F5F7;
 
     /* --- Type ----------------------------------------------------------
        Segoe UI Variable on Windows (the Display cut for big numbers, the Text
@@ -111,8 +113,8 @@
     --fs-hero: 48px;      /* the hero figure */
 
     /* --- Shape ------------------------------------------------------- */
-    --radius: 8px;        /* cards */
-    --radius-sm: 6px;     /* controls, rows, chips, inner surfaces */
+    --radius: 16px;       /* cards: concentric inside Lucent's 22px capsule */
+    --radius-sm: 10px;    /* controls, rows, chips, inner surfaces */
     --radius-bar: 4px;    /* thin bars */
     --radius-pill: 999px;
 

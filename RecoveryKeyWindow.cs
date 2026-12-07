@@ -26,13 +26,13 @@ namespace FastApp
         private readonly bool _light;
         private Answer _answer = Answer.Closed;
 
-        private WM.Brush Bg => Hex(_light ? "#FFFFFF" : "#202020");
-        private WM.Brush Field => Hex(_light ? "#F1F3F6" : "#333333");
+        private WM.Brush Bg => Hex(_light ? "#FFFFFF" : "#141414");
+        private WM.Brush Field => Hex(_light ? "#F1F3F6" : "#2F2F2F");
         private WM.Brush Line => Hex(_light ? "#CDD3DC" : "#454545");
-        private WM.Brush Ink => Hex(_light ? "#101828" : "#FFFFFF");
-        private WM.Brush Dim => Hex(_light ? "#475467" : "#ABABAB");
-        private WM.Brush Danger => Hex(_light ? "#D92D3A" : "#FF99A4");
-        private static WM.Brush Accent => Hex("#60CDFF");
+        private WM.Brush Ink => Hex(_light ? "#101828" : "#F5F5F7");
+        private WM.Brush Dim => Hex(_light ? "#475467" : "#B6B6B7");
+        private WM.Brush Danger => Hex(_light ? "#D92D3A" : "#FF6482");
+        private static WM.Brush Accent => Hex("#0A84FF");
 
         private RecoveryKeyWindow(bool light)
         {
@@ -271,7 +271,7 @@ namespace FastApp
                 Template = template,
                 Background = primary ? Accent : Field,
                 BorderBrush = primary ? Accent : Line,
-                Foreground = primary ? Hex("#000000") : Ink,
+                Foreground = primary ? Hex("#FFFFFF") : Ink,
                 FontWeight = FontWeights.SemiBold,
                 Cursor = System.Windows.Input.Cursors.Hand,
                 MinWidth = 84

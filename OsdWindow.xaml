@@ -20,7 +20,7 @@
             Background="{StaticResource BrandOverlayBackground}"
             BorderBrush="{StaticResource BrandOverlayBorder}"
             BorderThickness="1"
-            CornerRadius="8"
+            CornerRadius="22"
             Padding="22,15"
             Opacity="0">
         <Border.RenderTransform>
