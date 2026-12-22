@@ -172,6 +172,8 @@ namespace FastApp
                 // every Velopack update, which would discard it each time.
                 string profile = Path.Combine(AppDbContext.GetDbFolder(), "WebView2");
                 Directory.CreateDirectory(profile);
+                // Runs inside Show(): before this mark is WPF's first window, after it is WebView2.
+                Services.PerfLog.Milestone("palette.webview-begin");
 
                 var environment = await CoreWebView2Environment.CreateAsync(null, profile);
                 await Web.EnsureCoreWebView2Async(environment);
@@ -1910,6 +1912,7 @@ namespace FastApp
             Left = -32000;
             Top = -32000;
             Show();
+            Services.PerfLog.Milestone("palette.shown");
             long perfPrewarm = Services.PerfLog.Stamp();
             await InitialiseAsync();
 

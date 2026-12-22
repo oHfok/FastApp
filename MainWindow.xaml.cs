@@ -108,6 +108,7 @@ namespace FastApp
         public MainWindow()
         {
             InitializeComponent();
+            PerfLog.Milestone("window.host-loaded");
 
             // 0. PALETTE WARM-UP FIRST, ahead of everything below.
             //
@@ -132,6 +133,7 @@ namespace FastApp
             try
             {
                 _palette = new PaletteWindow();
+                PerfLog.Milestone("window.palette-built");
                 _paletteWarmup = _palette.PrewarmAsync();
             }
             catch (Exception ex)
@@ -143,9 +145,11 @@ namespace FastApp
 
             // 1. TRAY FIRST: Instant visibility in the taskbar.
             _trayService = new TrayService(this);
+            PerfLog.Milestone("window.tray-ready");
 
             // 2. HOOK SECOND: Macros are live immediately, even if the DB is still loading.
             _keyboardHook = new AdvancedKeyboardHook();
+            PerfLog.Milestone("window.hook-ready");
 
             // 3. VIEWMODEL LAST: Safe to do DB work now.
             _viewModel = new MainViewModel();

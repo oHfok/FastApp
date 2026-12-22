@@ -145,6 +145,8 @@ namespace FastApp
                 Brand("#0A84FF"),   // secondary     -> accent-coloured text on dark
                 Brand("#409CFF"));  // tertiary      -> quieter accent text
 
+            Services.PerfLog.Milestone("startup.accent-applied");
+
             // 2. Create the host. It owns the tray icon, the keyboard hook, the
             //    view model and the palette; it is never shown itself.
             var mainWindow = new MainWindow();
